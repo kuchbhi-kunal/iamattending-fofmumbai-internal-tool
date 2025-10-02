@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Wireframed 2024 - Graphic Generator</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+	<div class="container">
+		<div id="graphic-form">
+			<h1>Wireframed 2024</h1>
+			<div class="description">
+				<p>
+					Get ready to showcase your excitement for Wireframed 2024! Create your personalized
+					<span style="color: #0700d2; font-weight: 600;">I Am Attending</span>
+					graphic with **advanced customization** options.
+				</p>
+			</div>
+
+			<input type="text" id="nameInput" placeholder="Enter Your Name" required>
+			<input type="text" id="titleInput" placeholder="Your Job Title or Motto (Optional)">
+
+			<div class="file-input-wrapper">
+				<input type="file" id="imageInput" accept="image/*" required>
+				<label for="imageInput" class="custom-file-input">Choose Profile Image</label>
+				<span id="file-name" class="file-name"></span>
+			</div>
+
+			<h2>Customization Options</h2>
+
+			<label for="templateSelect" style="display: block; margin-top: 15px; font-weight: 600;">Select
+				Theme:</label>
+			<select id="templateSelect"
+				style="width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc;">
+				<option value="default">Default (Blue)</option>
+				<option value="minimalist">Minimalist (White/Black)</option>
+				<option value="darkmode">Dark Mode (High Contrast)</option>
+			</select>
+
+			<label for="colorPicker" style="display: block; margin-top: 15px; font-weight: 600;">Accent Color:</label>
+			<input type="color" id="colorPicker" value="#0700d2"
+				style="width: 100%; height: 40px; padding: 0; border: none; cursor: pointer;">
+
+			<button id="generateButton">Get My Graphics</button>
+			<div id="loadingIndicator" style="display:none; text-align:center; margin-top:10px;">
+				<p style="color: #0700d2;">Generating graphics... please wait.</p>
+			</div>
+			<button id="downloadButton" style="display:none; background-color: #008CBA;">Download All Graphics</button>
+
+			<div class="preview-container">
+				<div class="preview-wrapper">
+					<p id="square-template-text" style="display:none; color: #0034ef; font-size: 1rem;">Ideal for Posts
+					</p>
+					<img id="preview-square" alt="Generated Square Graphic">
+				</div>
+				<div class="preview-wrapper">
+					<p id="vertical-template-text" style="display:none; color: #0034ef; font-size: 1rem;">Ideal for
+						Stories</p>
+					<img id="preview" style="margin-top: 0;" alt="Generated Vertical Graphic">
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<canvas id="canvas" style="display:none;"></canvas>
+
+	<footer>
+		<p>© FOF MUMBAI. All right reserved.</p>
+	</footer>
+
+	<script src="script.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+	<script>
+		document.getElementById( 'generateButton' ).addEventListener( 'click', function () {
+			document.getElementById( 'loadingIndicator' ).style.display = 'block';
+
+			confetti( {
+				particleCount: 100,
+				spread: 100,
+				origin: {y: 0.6},
+				colors: [ '#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4CAF50' ]
+			} );
+
+			
+		} );
+
+		document.getElementById( 'imageInput' ).addEventListener( 'change', function () {
+			const fileNameSpan = document.getElementById( 'file-name' );
+			if ( this.files.length > 0 ) {
+				fileNameSpan.textContent = this.files[ 0 ].name;
+			} else {
+				fileNameSpan.textContent = '';
+			}
+		} );
+	</script>
+</body>
+
+</html>
